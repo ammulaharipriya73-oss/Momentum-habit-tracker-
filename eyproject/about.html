@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About - Momentum Habit Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav class="main-nav">
+    <div class="nav-brand">
+      <span class="logo">M</span>
+      <span>Momentum</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Dashboard</a></li>
+      <li><a href="habits.html">Habits</a></li>
+      <li><a href="streaks.html">Streaks</a></li>
+      <li><a href="analytics.html">Analytics</a></li>
+      <li><a href="community.html">Community</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button id="theme-toggle" class="secondary-btn">Light mode</button>
+      <button id="notify-toggle" class="secondary-btn">Enable reminders</button>
+      <button id="logout-btn" class="secondary-btn">Logout</button>
+    </div>
+  </nav>
+
+  <main class="page-content">
+    <header class="page-header">
+      <h1>About Momentum</h1>
+      <p>Learn more about our habit tracking app and the technologies behind it.</p>
+    </header>
+
+    <section class="about-section">
+      <div class="about-card">
+        <h3>What is Momentum?</h3>
+        <p>Momentum is a comprehensive habit tracking web app designed to help you build and maintain positive daily routines. With features like streak tracking, gamification, analytics, and community challenges, staying motivated has never been easier.</p>
+      </div>
+
+      <div class="about-card">
+        <h3>Key Features</h3>
+        <ul>
+          <li>Custom habit creation and categorization</li>
+          <li>Streak counters and badge rewards</li>
+          <li>XP system for gamification</li>
+          <li>Progress analytics with Chart.js</li>
+          <li>Collaborative challenges and leaderboard</li>
+          <li>Social sharing and community feed</li>
+          <li>Dark/light mode toggle</li>
+          <li>Reminder notifications</li>
+        </ul>
+      </div>
+
+      <div class="about-card">
+        <h3>Technologies Used</h3>
+        <ul>
+          <li>HTML5 for structure</li>
+          <li>CSS3 for styling and animations</li>
+          <li>JavaScript (ES6+) for interactivity</li>
+          <li>Chart.js for data visualization</li>
+          <li>localStorage for data persistence</li>
+          <li>Notifications API for reminders</li>
+        </ul>
+      </div>
+
+      <div class="about-card">
+        <h3>Credits</h3>
+        <p>Built by the Habit Tracker Project Team. Special thanks to the open-source community for Chart.js and other libraries used in this project.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Habit Tracker Project Team. All rights reserved.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

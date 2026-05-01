@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Habits - Momentum Habit Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav class="main-nav">
+    <div class="nav-brand">
+      <span class="logo">M</span>
+      <span>Momentum</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Dashboard</a></li>
+      <li><a href="habits.html" class="active">Habits</a></li>
+      <li><a href="streaks.html">Streaks</a></li>
+      <li><a href="analytics.html">Analytics</a></li>
+      <li><a href="community.html">Community</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button id="theme-toggle" class="secondary-btn">Light mode</button>
+      <button id="notify-toggle" class="secondary-btn">Enable reminders</button>
+      <button id="logout-btn" class="secondary-btn">Logout</button>
+    </div>
+  </nav>
+
+  <main class="page-content">
+    <header class="page-header">
+      <h1>Manage Your Habits</h1>
+      <p>Add, edit, and organize your daily habits by category.</p>
+    </header>
+
+    <section class="habits-section">
+      <div class="habit-actions-row">
+        <form id="habit-form" class="habit-form" aria-label="Add new habit">
+          <input id="habit-input" type="text" placeholder="Add a new habit" aria-label="New habit name" required />
+          <select id="habit-category" aria-label="Select habit category"></select>
+          <button type="submit" class="primary-btn">Add</button>
+        </form>
+        <form id="category-form" class="category-form" aria-label="Create new category">
+          <input id="category-input" type="text" placeholder="New category" aria-label="New category name" />
+          <button type="submit" class="secondary-btn">Add category</button>
+        </form>
+      </div>
+
+      <div class="filter-row">
+        <label for="category-filter">Filter category</label>
+        <select id="category-filter" aria-label="Filter habits by category"></select>
+      </div>
+
+      <div class="category-chip-list" id="category-list"></div>
+      <div class="habit-cards" id="habit-cards"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Habit Tracker Project Team. All rights reserved.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

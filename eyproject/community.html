@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Community - Momentum Habit Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav class="main-nav">
+    <div class="nav-brand">
+      <span class="logo">M</span>
+      <span>Momentum</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Dashboard</a></li>
+      <li><a href="habits.html">Habits</a></li>
+      <li><a href="streaks.html">Streaks</a></li>
+      <li><a href="analytics.html">Analytics</a></li>
+      <li><a href="community.html" class="active">Community</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button id="theme-toggle" class="secondary-btn">Light mode</button>
+      <button id="notify-toggle" class="secondary-btn">Enable reminders</button>
+      <button id="logout-btn" class="secondary-btn">Logout</button>
+    </div>
+  </nav>
+
+  <main class="page-content">
+    <header class="page-header">
+      <h1>Community Hub</h1>
+      <p>Join challenges, compete on the leaderboard, and share your achievements.</p>
+    </header>
+
+    <section class="community-section">
+      <div class="leaderboard-section">
+        <h3>Leaderboard</h3>
+        <ul id="leaderboard-list" class="leaderboard-list"></ul>
+      </div>
+
+      <div class="challenges-section">
+        <h3>Collaborative Challenges</h3>
+        <button id="new-challenge-btn" class="secondary-btn">New Challenge</button>
+        <div id="challenge-list"></div>
+      </div>
+
+      <div class="feed-section">
+        <h3>Community Feed</h3>
+        <form id="feed-form" class="feed-form">
+          <input id="feed-input" type="text" placeholder="Share your achievement" aria-label="Community update" required />
+          <button type="submit" class="primary-btn">Post</button>
+        </form>
+        <div id="feed-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Habit Tracker Project Team. All rights reserved.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

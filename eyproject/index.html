@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard - Momentum Habit Tracker</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+<body>
+  <div class="login-screen" id="login-screen">
+    <div class="login-card">
+      <p class="eyebrow">Welcome back</p>
+      <h1>Sign in to Momentum</h1>
+      <form id="login-form" class="login-form">
+        <label for="username">Username</label>
+        <select id="username" required>
+          <option value="alex">alex</option>
+          <option value="maya">maya</option>
+          <option value="leo">leo</option>
+        </select>
+
+        <label for="password">Password</label>
+        <input id="password" type="password" placeholder="Password" required />
+
+        <button type="submit" class="primary-btn">Sign in</button>
+        <p class="error-message" id="login-error" aria-live="assertive"></p>
+      </form>
+      <p class="login-hint">Try: alex / habit123, maya / goal!@, leo / inspire42</p>
+    </div>
+  </div>
+
+  <main class="page-shell hidden">
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <div class="brand">
+            <span class="logo">M</span>
+            <div>
+              <p class="eyebrow">MOMENTUM</p>
+              <h2 class="site-title">Your dashboard</h2>
+            </div>
+          </div>
+          <p class="sidebar-label">A quick view of your habits, XP, and progress.</p>
+        </div>
+
+        <div class="quote-card sidebar-quote" id="quotes" aria-live="polite">
+          <p id="quote-text">"The secret of getting ahead is getting started."</p>
+          <p id="quote-author">— Mark Twain</p>
+        </div>
+
+        <section class="overview-grid sidebar-overview">
+          <div class="overview-card">
+            <span class="eyebrow">XP earned</span>
+            <h3 id="xp-value">0</h3>
+            <p>Earn points for each completed habit and streak milestone.</p>
+          </div>
+          <div class="overview-card">
+            <span class="eyebrow">Completion rate</span>
+            <h3 id="completion-rate">0%</h3>
+            <p>Track how often you complete your planned habits.</p>
+          </div>
+          <div class="overview-card">
+            <span class="eyebrow">Current streak</span>
+            <h3 id="current-streak">0</h3>
+            <p>Keep your best streak alive and earn badges.</p>
+          </div>
+          <div class="overview-card leaderboard-card">
+            <span class="eyebrow">Leaderboard</span>
+            <ul id="leaderboard-list" class="leaderboard-list"></ul>
+          </div>
+        </section>
+
+        <nav class="sidebar-nav">
+          <a href="#habits">Habits</a>
+          <a href="#progress">Progress</a>
+          <a href="#community">Community</a>
+          <a href="#quotes">Quotes</a>
+        </nav>
+      </aside>
+
+      <div class="main-panel">
+        <header class="site-header">
+          <div class="header-controls">
+            <p class="user-welcome" id="user-welcome"></p>
+            <div class="header-actions">
+              <button id="theme-toggle" class="secondary-btn">Light mode</button>
+              <button id="notify-toggle" class="secondary-btn">Enable reminders</button>
+            </div>
+            <button id="logout-btn" class="secondary-btn hidden">Logout</button>
+          </div>
+        </header>
+
+        <section class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">Build better routines</p>
+            <h1>Stay consistent with your habits.</h1>
+            <p class="hero-text">
+              Track daily progress, celebrate streaks, and stay inspired with rotating motivational quotes.
+            </p>
+          </div>
+        </section>
+
+        <section class="dashboard-grid">
+          <section class="tracker-card" id="habits">
+            <div class="card-head">
+              <div>
+                <h2>Habit dashboard</h2>
+                <p class="muted">Organize habits by category and maintain daily momentum.</p>
+              </div>
+              <button id="refresh-quote" class="secondary-btn">New quote</button>
+            </div>
+
+            <div class="habit-actions-row">
+              <form id="habit-form" class="habit-form" aria-label="Add new habit">
+                <input id="habit-input" type="text" placeholder="Add a new habit" aria-label="New habit name" required />
+                <select id="habit-category" aria-label="Select habit category"></select>
+                <button type="submit" class="primary-btn">Add</button>
+              </form>
+              <form id="category-form" class="category-form" aria-label="Create new category">
+                <input id="category-input" type="text" placeholder="New category" aria-label="New category name" />
+                <button type="submit" class="secondary-btn">Add category</button>
+              </form>
+            </div>
+
+            <div class="filter-row">
+              <label for="category-filter">Filter category</label>
+              <select id="category-filter" aria-label="Filter habits by category"></select>
+            </div>
+
+            <div class="category-chip-list" id="category-list"></div>
+            <div class="habit-cards" id="habit-cards"></div>
+          </section>
+
+          <aside class="stats-card analytics-card" id="progress">
+            <div class="stat-block">
+              <span class="stat-value" id="total-habits">0</span>
+              <span class="stat-label">Habits in play</span>
+            </div>
+            <div class="stat-block">
+              <span class="stat-value" id="completed-habits">0</span>
+              <span class="stat-label">Completed today</span>
+            </div>
+            <div class="stat-block">
+              <span class="stat-value" id="longest-streak">0</span>
+              <span class="stat-label">Longest streak</span>
+            </div>
+
+            <div class="chart-panel">
+              <div class="chart-toggle-row" id="chart-view-toggle">
+                <button type="button" data-view="weekly" class="chart-toggle-btn active">Weekly</button>
+                <button type="button" data-view="monthly" class="chart-toggle-btn">Monthly</button>
+              </div>
+              <canvas id="progress-chart" aria-label="Progress chart" role="img"></canvas>
+            </div>
+
+            <div class="trend-card" id="trend-highlight">
+              <h3>Trend</h3>
+              <p id="trend-text">Your progress is being tracked daily. Keep your streak going for bonus XP.</p>
+            </div>
+          </aside>
+        </section>
+
+        <section class="social-grid" id="community">
+          <div class="social-card challenges-card">
+            <div class="card-head">
+              <h2>Collaborative challenges</h2>
+              <button id="new-challenge-btn" class="secondary-btn">New challenge</button>
+            </div>
+            <div id="challenge-list"></div>
+          </div>
+
+          <div class="social-card feed-card">
+            <div class="card-head">
+              <h2>Community feed</h2>
+            </div>
+            <form id="feed-form" class="feed-form">
+              <input id="feed-input" type="text" placeholder="Share your achievement" aria-label="Community update" required />
+              <button type="submit" class="primary-btn">Post</button>
+            </form>
+            <div id="feed-list"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <nav class="bottom-nav">
+      <a href="#habits" class="nav-item">
+        <span class="nav-icon">📝</span>
+        <span class="nav-label">Habits</span>
+      </a>
+      <a href="#progress" class="nav-item">
+        <span class="nav-icon">📊</span>
+        <span class="nav-label">Progress</span>
+      </a>
+      <a href="#community" class="nav-item">
+        <span class="nav-icon">💬</span>
+        <span class="nav-label">Community</span>
+      </a>
+      <a href="#quotes" class="nav-item">
+        <span class="nav-icon">💡</span>
+        <span class="nav-label">Quotes</span>
+      </a>
+    </div>
+
+    <nav class="bottom-nav">
+      <a href="#habits" class="nav-item">
+        <span class="nav-icon">📝</span>
+        <span class="nav-label">Habits</span>
+      </a>
+      <a href="#progress" class="nav-item">
+        <span class="nav-icon">📊</span>
+        <span class="nav-label">Progress</span>
+      </a>
+      <a href="#community" class="nav-item">
+        <span class="nav-icon">💬</span>
+        <span class="nav-label">Community</span>
+      </a>
+      <a href="#quotes" class="nav-item">
+        <span class="nav-icon">💡</span>
+        <span class="nav-label">Quotes</span>
+      </a>
+    </nav>
+  </main>
+
+  <nav class="main-nav">
+    <div class="nav-brand">
+      <span class="logo">M</span>
+      <span>Momentum</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Dashboard</a></li>
+      <li><a href="habits.html">Habits</a></li>
+      <li><a href="streaks.html">Streaks</a></li>
+      <li><a href="analytics.html">Analytics</a></li>
+      <li><a href="community.html">Community</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button id="theme-toggle" class="secondary-btn">Light mode</button>
+      <button id="notify-toggle" class="secondary-btn">Enable reminders</button>
+    </div>
+  </nav>
+
+  <footer>
+    <p>&copy; 2026 Habit Tracker Project Team. All rights reserved.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
